@@ -36,6 +36,8 @@
     </template>
 
     <terra-lobby id="fixture6" playersNum="4" withExpansion="true"></terra-lobby>
+    <terra-lobby id="fixture7" playersNum="4" withFanFactions="true"></terra-lobby>
+    <terra-lobby id="fixture8" playersNum="5" withExpansion="true" withFanFactions="true"></terra-lobby>
 
   <script>
       var app = document.querySelector('#app');
@@ -127,6 +129,28 @@
                 var listItems = el.getFactionsPool();
 
                 assert.equal(listItems.length, 20);
+                done();
+            });
+        });
+
+        test('Fan factions add only base game factions without expansion', function(done) {
+            var el = document.querySelector('#fixture7');
+
+            flush(function() {
+                var listItems = el.getFactionsPool();
+
+                assert.equal(listItems.length, 28);
+                done();
+            });
+        });
+
+        test('Fan factions with expansion add all 20 fan factions', function(done) {
+            var el = document.querySelector('#fixture8');
+
+            flush(function() {
+                var listItems = el.getFactionsPool();
+
+                assert.equal(listItems.length, 40);
                 done();
             });
         });

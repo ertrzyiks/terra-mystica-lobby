@@ -4,7 +4,21 @@
     var app = document.querySelector('#app');
     app.appName = 'Terra Mystica lobby';
     app.revealOnClick = true;
-    app.appDescription = i18n.t('app.description');
+
+    // Translations are registered by the HTML imports, so read them once they are ready.
+    function applyTranslations() {
+        app.appDescription = i18n.t('app.description');
+        app.revealLabel = i18n.t('settings.revealOnClick');
+        app.fireIceLabel = i18n.t('settings.fireIce');
+        app.fanFactionsLabel = i18n.t('settings.fanFactions');
+    }
+
+    if (document.readyState === 'complete') {
+        applyTranslations();
+    } else {
+        window.addEventListener('load', applyTranslations);
+    }
+    app.addEventListener('template-bound', applyTranslations);
     app.playersNum = 3;
     app.onDownloadNewVersion = function () {
         setTimeout(function () {

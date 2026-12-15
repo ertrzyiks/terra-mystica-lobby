@@ -42,6 +42,7 @@
         <core-localstorage name="selected-factions" value="{{selectedFactions}}"></core-localstorage>
         <core-localstorage name="reveal-on-click" value="{{revealOnClick}}"></core-localstorage>
         <core-localstorage name="wiht-expansion" value="{{withExpansion}}"></core-localstorage>
+        <core-localstorage name="with-fan-factions" value="{{withFanFactions}}"></core-localstorage>
 
         <core-drawer-panel>
 
@@ -61,13 +62,18 @@
 
                 <div class="settings" vertical layout>
                     <div class="settings-item" center horizontal layout>
-                        <div flex>Reveal on click</div>
+                        <div flex>{{revealLabel}}</div>
                         <paper-toggle-button checked="{{revealOnClick}}"></paper-toggle-button>
                     </div>
 
                     <div class="settings-item" center horizontal layout>
-                        <div flex>With Fire & Ice expansion</div>
+                        <div flex>{{fireIceLabel}}</div>
                         <paper-toggle-button checked="{{withExpansion}}"></paper-toggle-button>
+                    </div>
+
+                    <div class="settings-item" center horizontal layout>
+                        <div flex>{{fanFactionsLabel}}</div>
+                        <paper-toggle-button checked="{{withFanFactions}}"></paper-toggle-button>
                     </div>
                 </div>
 
@@ -105,7 +111,8 @@
                         playersNum="{{playersNum}}"
                         factions="{{selectedFactions}}"
                         revealOnClick="{{revealOnClick}}"
-                        withExpansion="{{withExpansion}}">
+                        withExpansion="{{withExpansion}}"
+                        withFanFactions="{{withFanFactions}}">
                 </terra-lobby>
 
             </core-header-panel>

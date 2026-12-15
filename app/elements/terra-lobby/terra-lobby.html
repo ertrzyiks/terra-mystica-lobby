@@ -4,7 +4,7 @@
 <link rel="import" href="../../i18n/import.html">
 <link rel="import" href="metadata.html">
 
-<polymer-element name="terra-lobby" attributes="factions playersNum revealOnClick withExpansion">
+<polymer-element name="terra-lobby" attributes="factions playersNum revealOnClick withExpansion withFanFactions">
     <template>
         <link rel="stylesheet" href="terra-lobby.css">
         <core-media-query query="max-width: 840px" queryMatches="{{phoneScreen}}"></core-media-query>
@@ -107,17 +107,25 @@
 
                 getFactionsPool: function () {
                     var meta = document.createElement('core-meta'),
-                        factionsMeta = meta.byId('factions'),
-                        factionsExpansionMeta = meta.byId('factions-form-expansion'),
-                        factions = this.getFactionsFrom(factionsMeta),
-                        expansionFactions;
+                        factions = this.getFactionsFrom(meta.byId('factions'));
 
                     if (this.withExpansion) {
-                        expansionFactions = this.getFactionsFrom(factionsExpansionMeta);
-                        Array.prototype.push.apply(factions, expansionFactions);
+                        this.addFactionsFrom(factions, meta.byId('factions-form-expansion'));
+                    }
+
+                    if (this.withFanFactions) {
+                        this.addFactionsFrom(factions, meta.byId('factions-fan'));
+                    }
+
+                    if (this.withExpansion && this.withFanFactions) {
+                        this.addFactionsFrom(factions, meta.byId('factions-fan-expansion'));
                     }
 
                     return factions;
+                },
+
+                addFactionsFrom: function (factions, factionsMeta) {
+                    Array.prototype.push.apply(factions, this.getFactionsFrom(factionsMeta));
                 },
 
                 selectFactions: function () {
